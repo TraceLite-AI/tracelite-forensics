@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracelite-forensics"
+version = "0.1.0"
+description = "Unified execution-trace forensics, OS probing diagnostics (Tier 1A/Tier 0), stdout action-gap attribution, and counterfactual preference-pair export for coding agents."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "TraceLite AI", email = "contact@tracelite.ai"}]
+requires-python = ">=3.8"
+keywords = ["ai-agents", "forensics", "evaluation", "telemetry", "dpo", "coding-agents", "harbor", "observability"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://tracelite.ai"
+Repository = "https://github.com/TraceLite-AI/tracelite-forensics"
+Issues = "https://github.com/TraceLite-AI/tracelite-forensics/issues"
+
+[project.scripts]
+tracelite-forensics = "tracelite_forensics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
