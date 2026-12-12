@@ -33,7 +33,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         ("export-pairs", "Export high-leverage DPO & counterfactual twin-collapse JSONL datasets"),
     ]:
         p = sub.add_parser(name, help=help_txt)
-        p.add_argument("--run-dir", action="append", default=[], help="EnvBench/Env-Arena run directory (repeatable)")
+        p.add_argument("--run-dir", action="append", default=[], help="TwinEnv / env-shift run directory (repeatable)")
         p.add_argument("--jsonl", action="append", default=[], help="Normalized JSONL trace file (repeatable)")
         p.add_argument("--inventory", default=None, help="Optional inventory JSON for domain/layer metadata")
         p.add_argument("--model", default=None, help="Filter to a single model name")

@@ -1,7 +1,7 @@
 """Calibrated multi-tier OS probing classifiers, stdout action-gap detector, and paired failure attribution.
 
 Implements the calibrated diagnostic taxonomy validated across 10,799 TwinEnv-Bench trials
-and 1,000+ Env-Arena-500 trials:
+and 1,000+ multi-domain OS-shift trials:
   - Tier 0  (Strict OS Deep Lexicon): explicit kernel/system inspection commands
   - Tier 1A (Primary Cross-Layer E1-E5): broad environment & host-context inspection
             excluding trivial workspace listing (`ls /workspace`)

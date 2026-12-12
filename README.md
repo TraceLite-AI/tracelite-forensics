@@ -12,9 +12,9 @@
 
 Pass/Fail scores tell you *that* a coding agent broke when moved from a greenhouse container to a shifted OS environment — they never tell you *why*.
 
-When we audited all **1,000 paired trajectories** of `DeepSeek V4.1 Flash` across **Env-Arena-500** (`500` twin pairs across 15 domains), `tracelite-forensics` surfaced a surprising root cause: **almost nobody failed from failing to look (`0.9%`). Over half (`56.3%`) literally saw the active OS constraint printed in their own `stdout` and still shipped broken code.**
+When we audited **1,000 paired trajectories** of `DeepSeek V4.1 Flash` across our 15-domain counterfactual OS-shift evaluation suite (`500` twin pairs), `tracelite-forensics` surfaced a surprising root cause: **almost nobody failed from failing to look (`0.9%`). Over half (`56.3%`) literally saw the active OS constraint printed in their own `stdout` and still shipped broken code.**
 
-### Real Forensic Audit: Env-Arena-500 (`DeepSeek V4.1 Flash`, 500 Pairs / 1,000 Traces)
+### Real Forensic Audit: 15-Domain Counterfactual OS-Shift Suite (`DeepSeek V4.1 Flash`, 500 Pairs / 1,000 Traces)
 
 - **Valid Paired Tasks**: `500` (`0` invalid)
 - **Counterfactual Pass@1**: Base **`59.4%`** → Target **`18.0%`** (**`−41.4 pp`**) | Conditional Survival `P(T|B)`: **`25.3%`**
@@ -62,7 +62,7 @@ pip install -e .
 
 ### 1. Audit Paired Trajectories (Markdown or JSON)
 ```bash
-# Audit an Env-Arena / TwinEnv run directory
+# Audit a TwinEnv / env-shift run directory
 tracelite-forensics audit \
   --run-dir ./runs/deepseek-v4.1-flash \
   --inventory ./inventory.json \
@@ -124,7 +124,6 @@ Any coding agent harness (Claude Code, Codex CLI, OpenHands, SWE-agent, Harbor, 
 
 ## TraceLite AI Ecosystem
 - **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (93 Verified tasks, 10,799 trials)
-- **[Env-Arena](https://github.com/TraceLite-AI/Env-Arena)** — Multi-domain counterfactual OS-shift arena (15 domains, 500 paired tasks, Gym & Harbor interface)
 - **[env-preflight](https://github.com/TraceLite-AI/env-preflight)** — Zero-dependency pre-flight OS reconnaissance & shadow verification MCP + Skill for coding agents
 - **[env-shift](https://github.com/TraceLite-AI/env-shift)** — Universal Counterfactual OS Shift Compiler, 16-Operator Registry & 4-State `[PPFP]` Chaos Gate
 - **[TraceTrial-Bench](https://github.com/TraceLite-AI/TraceTrial-Bench)** — Model vs. harness execution forensics benchmark

@@ -1,4 +1,4 @@
-"""Trace adapters normalizing EnvBench / Env-Arena, TwinEnv, Harbor, and generic JSONL runs."""
+"""Trace adapters normalizing TwinEnv / env-shift, Harbor, and generic JSONL runs."""
 from __future__ import annotations
 
 import dataclasses
@@ -77,7 +77,7 @@ def load_envbench_runs(
     inventory_path: Optional[str] = None,
     model_filter: Optional[str] = None,
 ) -> List[NormalizedTrace]:
-    """Load EnvBench / Env-Arena / TwinEnv `result.json` + `trace.jsonl` run trees."""
+    """Load TwinEnv / env-shift `result.json` + `trace.jsonl` run trees."""
     inv_map: Dict[str, Dict[str, Any]] = {}
     if inventory_path and os.path.isfile(inventory_path):
         raw = json.loads(Path(inventory_path).read_text(encoding="utf-8"))
